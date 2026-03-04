@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects | Ferdinand Bryan V. Derpo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+
+    /* ── Make the whole card clickable ──────────────── */
+    .project-card {
+      cursor: pointer;
+      text-decoration: none;
+      display: block;
+      color: inherit;
+    }
+
+    /* ── Card inner layout ──────────────────────────── */
+    .project-card-inner {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    /* Push tags + footer to bottom */
+    .project-body {
+      flex: 1;
+    }
+
+    /* ── GitHub footer row ──────────────────────────── */
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 1.2rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(124, 58, 237, 0.12);
+    }
+
+    .project-tags {
+      margin-top: 0;
+    }
+
+    .github-link-label {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #7c3aed;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.2s ease, gap 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .project-card:hover .github-link-label {
+      color: #a78bfa;
+      gap: 0.65rem;
+    }
+
+    .github-icon {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* ── Private / no-link badge ────────────────────── */
+    .project-private-badge {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #4b5563;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 2px;
+      padding: 0.18rem 0.5rem;
+    }
+
+    /* ── Public badge ───────────────────────────────── */
+    .project-public-badge {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.58rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #059669;
+      border: 1px solid rgba(5, 150, 105, 0.3);
+      border-radius: 2px;
+      padding: 0.18rem 0.5rem;
+      background: rgba(5, 150, 105, 0.06);
+    }
+
+    /* ── View all GitHub link ───────────────────────── */
+    .github-profile-row {
+      display: flex;
+      justify-content: center;
+      margin-top: 3rem;
+    }
+
+    .github-profile-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.75rem 2rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-decoration: none;
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.15), rgba(14, 165, 233, 0.1));
+      border: 1px solid rgba(124, 58, 237, 0.4);
+      border-radius: 3px;
+      transition: all 0.25s ease;
+    }
+
+    .github-profile-btn:hover {
+      background: linear-gradient(135deg, #7c3aed, #0ea5e9);
+      border-color: transparent;
+      box-shadow: 0 0 24px rgba(124, 58, 237, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .github-profile-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="universe" aria-hidden="true"></div>
+  <div class="stars stars-sm" aria-hidden="true"></div>
+  <div class="stars stars-md" aria-hidden="true"></div>
+  <div class="stars stars-lg" aria-hidden="true"></div>
+  <div class="shooting-star" aria-hidden="true"></div>
+  <div class="shooting-star s2" aria-hidden="true"></div>
+
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">F.B.V <span>/ Derpo</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="projects.html" class="active">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <section id="projects" class="section">
+      <div class="container">
+
+        <p class="section-label">03 — Work</p>
+        <h2 class="page-heading">Projects &<br />Portfolio</h2>
+        <p class="page-sub">
+          A collection of academic and personal projects demonstrating practical application
+          of computer science concepts and technologies. Click any card to view it on GitHub.
+        </p>
+
+        <div class="projects-grid">
+
+          <!-- ── 001: N-MAS Mayor's Office (REAL GITHUB REPO) ── -->
+          <a class="project-card"
+             href="https://github.com/FerdinandBryan/N-MAS-mayors-office"
+             target="_blank"
+             rel="noopener noreferrer"
+             aria-label="View N-MAS Mayor's Office on GitHub">
+            <div class="project-card-inner">
+              <div class="project-body">
+                <p class="project-num">// 001</p>
+                <h3 class="project-name">N-MAS Mayor's Office</h3>
+                <p class="project-desc">
+                  A PHP-based management and appointment system built for the
+                  Mayor's Office — featuring records management, scheduling,
+                  and admin controls.
+                </p>
+              </div>
+              <div class="project-footer">
+                <div class="project-tags">
+                  <span class="tag">PHP</span>
+                  <span class="tag">MySQL</span>
+                  <span class="tag">Web</span>
+                </div>
+                <span class="github-link-label">
+                  <svg class="github-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577
+                    0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756
+                    -1.09-.745.083-.73.083-.73 1.205.085 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305
+                    3.495.998.108-.776.418-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93
+                    0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322
+                    3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405
+                    2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84
+                    1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81
+                    2.22 0 1.605-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795
+                    24 17.295 24 12c0-6.63-5.37-12-12-12z"/>
+                  </svg>
+                  View on GitHub →
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <!-- ── 002: MISandIconsRental (REAL GITHUB REPO) ── -->
+          <a class="project-card"
+             href="https://github.com/FerdinandBryan/MISandIconsRental"
+             target="_blank"
+             rel="noopener noreferrer"
+             aria-label="View MIS and Icons Rental on GitHub">
+            <div class="project-card-inner">
+              <div class="project-body">
+                <p class="project-num">// 002</p>
+                <h3 class="project-name">MIS & Icons Rental System</h3>
+                <p class="project-desc">
+                  MIS and Icons Rental Management System built for Norzagaray College —
+                  handles inventory, rental tracking, and management information workflows.
+                </p>
+              </div>
+              <div class="project-footer">
+                <div class="project-tags">
+                  <span class="tag">MySQL</span>
+                  <span class="tag">Python</span>
+                  <span class="tag">MIS</span>
+                </div>
+                <span class="github-link-label">
+                  <svg class="github-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.258.82-.577
+                    0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756
+                    -1.09-.745.083-.73.083-.73 1.205.085 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305
+                    3.495.998.108-.776.418-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93
+                    0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322
+                    3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405
+                    2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84
+                    1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81
+                    2.22 0 1.605-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795
+                    24 17.295 24 12c0-6.63-5.37-12-12-12z"/>
+                  </svg>
+                  View on GitHub →
+                </span>
+              </div>
+            </div>
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer">
+    <div class="container">
+      <p class="footer-text">© 2026 Ferdinand Bryan V. Derpo — BSCS Portfolio</p>
+    </div>
+  </footer>
+
+</body>
+</html>

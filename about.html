@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About | Ferdinand Bryan V. Derpo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 240px 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .about-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
+      position: sticky;
+      top: calc(var(--nav-height, 64px) + 2rem);
+    }
+
+    .profile-photo-wrap {
+      position: relative;
+      width: 200px;
+      height: 220px;
+    }
+
+    .profile-photo-wrap::before,
+    .profile-photo-wrap::after {
+      content: '';
+      position: absolute;
+      width: 22px; height: 22px;
+      border-color: #7c3aed;
+      border-style: solid;
+      z-index: 2;
+      transition: width 0.3s ease, height 0.3s ease;
+    }
+
+    .profile-photo-wrap::before { top: -6px; left: -6px; border-width: 2px 0 0 2px; }
+    .profile-photo-wrap::after  { bottom: -6px; right: -6px; border-width: 0 2px 2px 0; }
+
+    .profile-photo-wrap:hover::before,
+    .profile-photo-wrap:hover::after { width: 32px; height: 32px; }
+
+    .profile-photo {
+      width: 200px;
+      height: 220px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 4px;
+      display: block;
+      border: 2px solid rgba(124, 58, 237, 0.4);
+      box-shadow: 0 0 0 5px rgba(124, 58, 237, 0.07), 0 12px 40px rgba(124, 58, 237, 0.25);
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .profile-photo:hover {
+      border-color: rgba(124, 58, 237, 0.75);
+      box-shadow: 0 0 0 5px rgba(124, 58, 237, 0.13), 0 12px 50px rgba(124, 58, 237, 0.4);
+    }
+
+    .profile-placeholder {
+      width: 200px; height: 220px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, rgba(124,58,237,0.1), rgba(14,165,233,0.07));
+      border: 2px dashed rgba(124,58,237,0.35);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 0.6rem;
+    }
+
+    .profile-placeholder-icon { font-size: 3.5rem; line-height: 1; opacity: 0.35; }
+
+    .profile-placeholder-text {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.6rem; font-weight: 600;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: #6d28d9; text-align: center; padding: 0 1rem;
+    }
+
+    .profile-name-tag { text-align: center; width: 200px; }
+
+    .profile-name-tag strong {
+      display: block;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.68rem; font-weight: 700;
+      color: #e9d5ff; text-transform: uppercase;
+      letter-spacing: 0.08em; margin-bottom: 0.25rem;
+    }
+
+    .profile-name-tag span {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem; color: #6b7280;
+    }
+
+    /* ── CV Card ── */
+    .cv-card {
+      width: 200px;
+      padding: 1.1rem 1.2rem;
+      border: 1px solid rgba(124, 58, 237, 0.22);
+      border-radius: 4px;
+      background: linear-gradient(135deg, rgba(124,58,237,0.06), rgba(14,165,233,0.03));
+    }
+
+    .cv-card-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.6rem; font-weight: 700;
+      letter-spacing: 0.3em; text-transform: uppercase;
+      color: #7c3aed; margin-bottom: 0.3rem;
+    }
+
+    .cv-card-title {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem; font-weight: 600;
+      color: #e9d5ff; margin-bottom: 0.25rem;
+    }
+
+    .cv-card-meta {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem; color: #4b5563; margin-bottom: 1rem;
+    }
+
+    .cv-buttons { display: flex; flex-direction: column; gap: 0.5rem; }
+
+    .cv-btn {
+      display: flex; align-items: center;
+      justify-content: center; gap: 0.5rem;
+      padding: 0.55rem 0.8rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      border-radius: 3px; text-decoration: none;
+      cursor: pointer; transition: all 0.22s ease;
+    }
+
+    /* VIEW — opens resume.html in new tab */
+    .cv-btn-view {
+      background: linear-gradient(135deg, #7c3aed, #0ea5e9);
+      color: #ffffff; border: none;
+      box-shadow: 0 4px 15px rgba(124,58,237,0.3);
+    }
+
+    .cv-btn-view:hover {
+      box-shadow: 0 6px 22px rgba(124,58,237,0.55);
+      transform: translateY(-1px); color: #ffffff;
+    }
+
+    /* DOWNLOAD — saves resume.html as a file */
+    .cv-btn-download {
+      background: transparent; color: #a78bfa;
+      border: 1px solid rgba(124,58,237,0.35);
+    }
+
+    .cv-btn-download:hover {
+      background: rgba(124,58,237,0.12);
+      border-color: rgba(124,58,237,0.65);
+      color: #c4b5fd;
+    }
+
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr 1fr; }
+      .about-left {
+        grid-column: 1 / -1; flex-direction: row;
+        align-items: flex-start; flex-wrap: wrap; position: static;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .about-left { align-items: center; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="universe" aria-hidden="true"></div>
+  <div class="stars stars-sm" aria-hidden="true"></div>
+  <div class="stars stars-md" aria-hidden="true"></div>
+  <div class="stars stars-lg" aria-hidden="true"></div>
+  <div class="shooting-star" aria-hidden="true"></div>
+  <div class="shooting-star s2" aria-hidden="true"></div>
+
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">F.B.V <span>/ Derpo</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <section id="about" class="section">
+      <div class="container">
+
+        <p class="section-label">01 — Profile</p>
+        <h2 class="page-heading">About<br />Me</h2>
+        <p class="page-sub">
+          A dedicated BSCS student with a strong foundation in computer science principles,
+          eager to bridge theory and real-world application.
+        </p>
+
+        <div class="about-grid">
+
+          <!-- ── LEFT: Photo + CV ── -->
+          <div class="about-left">
+
+            <div class="profile-photo-wrap">
+              <img
+                class="profile-photo"
+                src="577548283_25370369862589080_1277307131797438121_n.jpg"
+                alt="Ferdinand Bryan V. Derpo"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="profile-placeholder" style="display:none;">
+                <div class="profile-placeholder-icon">👤</div>
+                <p class="profile-placeholder-text">Add your photo to the folder</p>
+              </div>
+            </div>
+
+            <div class="profile-name-tag">
+              <strong>Ferdinand Bryan V. Derpo</strong>
+              <span>BSCS Student</span>
+            </div>
+
+            <div class="cv-card">
+              <p class="cv-card-label">📄 Resume / CV</p>
+              <p class="cv-card-title">Curriculum Vitae</p>
+              <p class="cv-card-meta">Ferdinand Bryan V. Derpo · 2026</p>
+              <div class="cv-buttons">
+
+                <!-- VIEW CV: opens resume.html in a new browser tab -->
+                <a class="cv-btn cv-btn-view"
+                   href="resume.html"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                  👁&nbsp; View CV
+                </a>
+
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ── MIDDLE: Personal Info ── -->
+          <div class="about-info">
+            <div class="info-block">
+              <p class="info-label">Full Name</p>
+              <p class="info-value">Derpo, Ferdinand Bryan V.</p>
+            </div>
+            <div class="info-block">
+              <p class="info-label">Program</p>
+              <p class="info-value">Bachelor of Science in Computer Science</p>
+            </div>
+            <div class="info-block">
+              <p class="info-label">Specialization</p>
+              <p class="info-value">Software Development & Web Technologies</p>
+            </div>
+            <div class="info-block">
+              <p class="info-label">Status</p>
+              <p class="info-value">Active Student</p>
+            </div>
+            <div class="info-block">
+              <p class="info-label">Interests</p>
+              <p class="info-value">Full-Stack Development, Mobile Apps</p>
+            </div>
+            <div class="divider-line"></div>
+            <div class="info-block">
+              <p class="info-label">Bio</p>
+              <p class="info-value muted">
+                I am a Computer Science student with a deep passion for technology and
+                problem-solving. I thrive in collaborative environments and am always seeking
+                to expand my technical knowledge through hands-on projects and continuous
+                learning. My goal is to develop innovative solutions that make a real difference.
+              </p>
+            </div>
+          </div>
+
+          <!-- ── RIGHT: Key Courses ── -->
+          <div class="about-courses">
+            <p class="info-label" style="margin-bottom: 1.2rem;">Key Courses</p>
+
+            <div class="course-card">
+              <h3 class="course-name">Data Structures & Algorithms</h3>
+              <p class="course-desc">Efficient algorithms, sorting, searching, and complexity analysis.</p>
+            </div>
+            <div class="course-card">
+              <h3 class="course-name">Object-Oriented Programming</h3>
+              <p class="course-desc">Design principles using Java & Python — encapsulation, inheritance, polymorphism.</p>
+            </div>
+            <div class="course-card">
+              <h3 class="course-name">Web Development</h3>
+              <p class="course-desc">Responsive web applications using modern frameworks and tools.</p>
+            </div>
+            <div class="course-card">
+              <h3 class="course-name">Database Management</h3>
+              <p class="course-desc">Relational & non-relational databases, SQL, normalization, transactions.</p>
+            </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer">
+    <div class="container">
+      <p class="footer-text">© 2026 Ferdinand Bryan V. Derpo — BSCS Portfolio</p>
+    </div>
+  </footer>
+
+</body>
+</html>

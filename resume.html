@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV — Ferdinand Bryan V. Derpo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ── SCREEN body ─────────────────────────────────── */
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #060612;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 0;
+      margin: 0;
+    }
+
+    /* ── Print bar (hidden on print) ────────────────── */
+    .print-bar {
+      width: 100%;
+      background: #0f0a2e;
+      border-bottom: 1px solid rgba(124,58,237,0.35);
+      padding: 0.7rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-shrink: 0;
+    }
+
+    .print-bar-tip {
+      font-size: 0.7rem;
+      color: #6b7280;
+      line-height: 1.5;
+    }
+
+    .print-bar-tip strong { color: #a78bfa; }
+
+    .print-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.5rem 1.4rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #7c3aed, #0ea5e9);
+      color: #fff;
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 16px rgba(124,58,237,0.4);
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+
+    .print-btn:hover {
+      box-shadow: 0 6px 24px rgba(124,58,237,0.6);
+      transform: translateY(-1px);
+    }
+
+    /* ── CV wrapper (screen centering) ──────────────── */
+    .cv-wrap {
+      padding: 2rem 1rem 3rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* ── CV PAGE ─────────────────────────────────────── */
+    /*
+      794px × 1123px = A4 at 96dpi (standard screen resolution).
+      On print we set @page size A4 with margin 0,
+      then scale the .cv-page to fill exactly 210mm × 297mm.
+      This guarantees the printed PDF looks identical to the screen.
+    */
+    .cv-page {
+      width: 794px;
+      height: 1123px;
+      background: #0a0a1a;
+      display: grid;
+      grid-template-columns: 228px 1fr;
+      grid-template-rows: 1fr auto;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.85);
+      flex-shrink: 0;
+    }
+
+    /* Top gradient accent bar */
+    .cv-page::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #7c3aed, #0ea5e9, #06b6d4);
+      z-index: 10;
+    }
+
+    /* ── SIDEBAR ─────────────────────────────────────── */
+    .sidebar {
+      background: linear-gradient(180deg, #0f0a2e 0%, #0a0818 100%);
+      padding: 1.8rem 1.1rem;
+      border-right: 1px solid rgba(124,58,237,0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 1.3rem;
+      overflow: hidden;
+    }
+
+    /* Photo */
+    .photo-wrap {
+      position: relative;
+      width: 148px;
+      height: 162px;
+      margin: 0 auto;
+    }
+
+    .photo-wrap::before,
+    .photo-wrap::after {
+      content: '';
+      position: absolute;
+      width: 16px; height: 16px;
+      border-color: #7c3aed;
+      border-style: solid;
+      z-index: 2;
+    }
+
+    .photo-wrap::before { top: -5px; left: -5px; border-width: 2px 0 0 2px; }
+    .photo-wrap::after  { bottom: -5px; right: -5px; border-width: 0 2px 2px 0; }
+
+    .photo-wrap img {
+      width: 148px;
+      height: 162px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 4px;
+      display: block;
+      border: 2px solid rgba(124,58,237,0.45);
+      box-shadow: 0 0 0 4px rgba(124,58,237,0.07), 0 8px 28px rgba(124,58,237,0.25);
+    }
+
+    /* Sidebar section heading */
+    .s-head {
+      font-size: 0.52rem;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #7c3aed;
+      margin-bottom: 0.55rem;
+      padding-bottom: 0.38rem;
+      border-bottom: 1px solid rgba(124,58,237,0.2);
+    }
+
+    /* Contact */
+    .contact-list { display: flex; flex-direction: column; gap: 0.4rem; }
+
+    .c-item { display: flex; align-items: flex-start; gap: 0.4rem; }
+
+    .c-icon { font-size: 0.6rem; width: 12px; flex-shrink: 0; margin-top: 1px; }
+
+    .c-text {
+      font-size: 0.6rem;
+      color: #9ca3af;
+      line-height: 1.45;
+      word-break: break-all;
+    }
+
+    /* Skill bars */
+    .skill-row { margin-bottom: 0.52rem; }
+
+    .skill-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.6rem;
+      font-weight: 500;
+      color: #c4b5fd;
+      margin-bottom: 0.2rem;
+    }
+
+    .skill-pct { color: #6d28d9; font-size: 0.52rem; }
+
+    .skill-track {
+      height: 2px;
+      background: rgba(124,58,237,0.13);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .skill-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #7c3aed, #0ea5e9);
+    }
+
+    /* Tags */
+    .tag-wrap { display: flex; flex-wrap: wrap; gap: 0.28rem; }
+
+    .s-tag {
+      font-size: 0.52rem;
+      font-weight: 600;
+      color: #a78bfa;
+      border: 1px solid rgba(124,58,237,0.28);
+      border-radius: 2px;
+      padding: 0.12rem 0.38rem;
+      background: rgba(124,58,237,0.07);
+    }
+
+    /* ── MAIN ────────────────────────────────────────── */
+    .main {
+      padding: 1.8rem 1.5rem 1.4rem 1.3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      overflow: hidden;
+    }
+
+    /* Name */
+    .cv-name {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.38rem;
+      font-weight: 900;
+      line-height: 1.1;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #ffffff 0%, #c4b5fd 50%, #7dd3fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.28rem;
+    }
+
+    .cv-title {
+      font-size: 0.65rem;
+      font-weight: 500;
+      color: #6b7280;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border-left: 2px solid #7c3aed;
+      padding-left: 0.55rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .cv-bio {
+      font-size: 0.7rem;
+      color: #6b7280;
+      line-height: 1.72;
+    }
+
+    /* Section heading */
+    .m-head {
+      font-size: 0.55rem;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #7c3aed;
+      margin-bottom: 0.7rem;
+      padding-bottom: 0.38rem;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .m-head::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(124,58,237,0.4), transparent);
+    }
+
+    /* Education */
+    .edu-entry {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.12rem 0.7rem;
+      margin-bottom: 0.8rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .edu-entry:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+    .edu-school {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #e9d5ff;
+      grid-column: 1;
+    }
+
+    .edu-year {
+      font-size: 0.58rem;
+      font-weight: 600;
+      color: #7c3aed;
+      grid-column: 2;
+      grid-row: 1;
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    .edu-degree {
+      font-size: 0.65rem;
+      color: #9ca3af;
+      grid-column: 1;
+    }
+
+    .edu-loc {
+      font-size: 0.58rem;
+      color: #4b5563;
+      grid-column: 1 / -1;
+    }
+
+    /* Projects */
+    .proj-entry {
+      margin-bottom: 0.65rem;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid rgba(124,58,237,0.14);
+      border-radius: 3px;
+      background: linear-gradient(135deg, rgba(124,58,237,0.05), rgba(14,165,233,0.02));
+      position: relative;
+    }
+
+    .proj-entry::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, #7c3aed, #0ea5e9);
+      border-radius: 2px 0 0 2px;
+    }
+
+    .proj-name {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #c4b5fd;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.2rem;
+    }
+
+    .proj-desc {
+      font-size: 0.63rem;
+      color: #6b7280;
+      line-height: 1.58;
+      margin-bottom: 0.38rem;
+    }
+
+    .proj-tags { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+
+    .p-tag {
+      font-size: 0.52rem;
+      font-weight: 600;
+      color: #7c3aed;
+      border: 1px solid rgba(124,58,237,0.3);
+      border-radius: 2px;
+      padding: 0.08rem 0.32rem;
+    }
+
+    /* Availability */
+    .avail-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.58rem 0.85rem;
+      border: 1px solid rgba(124,58,237,0.2);
+      border-radius: 3px;
+      background: rgba(124,58,237,0.05);
+      margin-top: auto;
+    }
+
+    .avail-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7c3aed, #06b6d4);
+      box-shadow: 0 0 6px rgba(124,58,237,0.7);
+      flex-shrink: 0;
+    }
+
+    .avail-text { font-size: 0.62rem; font-weight: 500; color: #9ca3af; }
+
+    /* ── FOOTER ──────────────────────────────────────── */
+    .cv-footer {
+      grid-column: 1 / -1;
+      text-align: center;
+      font-size: 0.52rem;
+      color: #374151;
+      letter-spacing: 0.1em;
+      padding: 0.55rem 0;
+      border-top: 1px solid rgba(124,58,237,0.08);
+      background: #0a0a1a;
+    }
+
+    /* ════════════════════════════════════════════════
+       PRINT — forces the CV to render at EXACTLY the
+       same size and design as on screen.
+       Key trick: use transform scale so 794px maps to
+       210mm, keeping every pixel identical.
+    ════════════════════════════════════════════════ */
+    @media print {
+
+      @page {
+        size: 210mm 297mm;
+        margin: 0;
+      }
+
+      /* Force dark backgrounds to print */
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        width: 210mm !important;
+        height: 297mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #0a0a1a !important;
+        display: block !important;
+        overflow: hidden !important;
+      }
+
+      /* Hide print bar */
+      .print-bar { display: none !important; }
+
+      /* Remove wrapper padding */
+      .cv-wrap {
+        padding: 0 !important;
+        margin: 0 !important;
+        display: block !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        overflow: hidden !important;
+      }
+
+      /*
+        Scale 794px → 210mm.
+        210mm at 96dpi = 793.7px ≈ 794px, so scale ≈ 1.
+        We set the page in mm so the browser handles DPI.
+        transform-origin top-left ensures no offset.
+      */
+      .cv-page {
+        width: 210mm !important;
+        height: 297mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        overflow: hidden !important;
+        page-break-inside: avoid !important;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Print / Save as PDF bar -->
+  <div class="print-bar">
+    <p class="print-bar-tip">
+      💡 Click <strong>Save as PDF</strong> → In the print dialog set:
+      <strong>Destination → Save as PDF</strong> &nbsp;|&nbsp;
+      <strong>Margins → None</strong> &nbsp;|&nbsp;
+      <strong>✅ Background graphics</strong>
+    </p>
+    <button class="print-btn" onclick="window.print()">🖨&nbsp; Save as PDF</button>
+  </div>
+
+  <div class="cv-wrap">
+  <div class="cv-page">
+
+    <!-- ══════════ SIDEBAR ══════════ -->
+    <aside class="sidebar">
+
+      <!-- Photo -->
+      <div class="photo-wrap">
+        <img
+          src="577548283_25370369862589080_1277307131797438121_n.jpg"
+          alt="Ferdinand Bryan V. Derpo"
+          onerror="this.style.background='rgba(124,58,237,0.1)'; this.style.border='2px dashed rgba(124,58,237,0.3)'; this.removeAttribute('src');"
+        />
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <p class="s-head">Contact</p>
+        <div class="contact-list">
+          <div class="c-item"><span class="c-icon">✉</span><span class="c-text">ferdinandbryanderpo0307@email.com</span></div>
+          <div class="c-item"><span class="c-icon">📱</span><span class="c-text">+63 997 502 6108</span></div>
+          <div class="c-item"><span class="c-icon">📍</span><span class="c-text">Philippines</span></div>
+          <div class="c-item"><span class="c-icon">⌨</span><span class="c-text">github.com/FerdinandBryan</span></div>
+          <div class="c-item"><span class="c-icon">💼</span><span class="c-text">linkedin.com/in/ferdinandbryanderpo</span></div>
+        </div>
+      </div>
+
+      <!-- Technical Skills -->
+      <div>
+        <p class="s-head">Technical Skills</p>
+        <div class="skill-row">
+          <div class="skill-label"><span>Python</span><span class="skill-pct">65%</span></div>
+          <div class="skill-track"><div class="skill-fill" style="width:65%"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-label"><span>HTML / CSS</span><span class="skill-pct">80%</span></div>
+          <div class="skill-track"><div class="skill-fill" style="width:80%"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-label"><span>JavaScript</span><span class="skill-pct">60%</span></div>
+          <div class="skill-track"><div class="skill-fill" style="width:60%"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-label"><span>PHP</span><span class="skill-pct">70%</span></div>
+          <div class="skill-track"><div class="skill-fill" style="width:70%"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-label"><span>MySQL</span><span class="skill-pct">85%</span></div>
+          <div class="skill-track"><div class="skill-fill" style="width:85%"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-label"><span>React.js</span><span class="skill-pct">40%</span></div>
+          <div class="skill-track"><div class="skill-fill" style="width:40%"></div></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-label"><span>Git / GitHub</span><span class="skill-pct">40%</span></div>
+          <div class="skill-track"><div class="skill-fill" style="width:40%"></div></div>
+        </div>
+      </div>
+
+      <!-- Soft Skills -->
+      <div>
+        <p class="s-head">Soft Skills</p>
+        <div class="tag-wrap">
+          <span class="s-tag">Problem Solving</span>
+          <span class="s-tag">Teamwork</span>
+          <span class="s-tag">Communication</span>
+          <span class="s-tag">Adaptability</span>
+          <span class="s-tag">Time Management</span>
+          <span class="s-tag">Critical Thinking</span>
+        </div>
+      </div>
+
+      <!-- Tools -->
+      <div>
+        <p class="s-head">Tools</p>
+        <div class="tag-wrap">
+          <span class="s-tag">VS Code</span>
+          <span class="s-tag">Figma</span>
+          <span class="s-tag">Android Studio</span>
+          <span class="s-tag">MongoDB</span>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- ══════════ MAIN ══════════ -->
+    <main class="main">
+
+      <!-- Name block -->
+      <div>
+        <h1 class="cv-name">Ferdinand Bryan<br/>V. Derpo</h1>
+        <p class="cv-title">Bachelor of Science in Computer Science</p>
+        <p class="cv-bio">
+          A passionate Computer Science student with a strong foundation in software
+          development, web technologies, and problem-solving. I thrive in collaborative
+          environments and continuously seek to expand my skills through hands-on projects.
+          Open to internships and project collaborations.
+        </p>
+      </div>
+
+      <!-- Education -->
+      <div>
+        <p class="m-head">Education</p>
+        <div class="edu-entry">
+          <p class="edu-school">Norzagaray College</p>
+          <p class="edu-year">2023 — Present</p>
+          <p class="edu-degree">Bachelor of Science in Computer Science (BSCS)</p>
+          <p class="edu-loc">📍 Norzagaray, Bulacan, Philippines</p>
+        </div>
+        <div class="edu-entry">
+          <p class="edu-school">Immaculate Conception Polytechnic College</p>
+          <p class="edu-year">Graduated</p>
+          <p class="edu-degree">Senior High School — STEM / ICT Track</p>
+          <p class="edu-loc">📍 Philippines</p>
+        </div>
+        <div class="edu-entry">
+          <p class="edu-school">Pulong Buhangin National High School</p>
+          <p class="edu-year">Graduated</p>
+          <p class="edu-degree">Junior High School</p>
+          <p class="edu-loc">📍 Philippines</p>
+        </div>
+      </div>
+
+      <!-- Projects -->
+      <div>
+        <p class="m-head">Projects</p>
+        <div class="proj-entry">
+          <p class="proj-name">N-MAS Mayor's Office System</p>
+          <p class="proj-desc">PHP-based management and appointment system for the Mayor's Office featuring records management, scheduling, and admin controls.</p>
+          <div class="proj-tags">
+            <span class="p-tag">PHP</span><span class="p-tag">MySQL</span><span class="p-tag">Bootstrap</span>
+          </div>
+        </div>
+        <div class="proj-entry">
+          <p class="proj-name">MIS & Icons Rental Management System</p>
+          <p class="proj-desc">Rental management information system built for Norzagaray College handling inventory, rental tracking, and MIS workflows.</p>
+          <div class="proj-tags">
+            <span class="p-tag">PHP</span><span class="p-tag">MySQL</span><span class="p-tag">MIS</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Availability -->
+      <div class="avail-row">
+        <div class="avail-dot"></div>
+        <p class="avail-text">Currently open for internships, part-time roles, and project collaborations — 2026</p>
+      </div>
+
+    </main>
+
+    <!-- Footer -->
+    <div class="cv-footer">
+      FERDINAND BRYAN V. DERPO &nbsp;·&nbsp; BSCS PORTFOLIO &nbsp;·&nbsp; PELEC104
+    </div>
+
+  </div>
+  </div>
+
+</body>
+</html>
